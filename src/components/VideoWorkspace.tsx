@@ -51,6 +51,7 @@ export function VideoWorkspace({
   onCompare: (job: VideoJob) => void;
 }) {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("add");
+  const isListView = activeTab !== "add";
   const [draggedJobId, setDraggedJobId] = useState<string | null>(null);
   const [dropTargetId, setDropTargetId] = useState<string | null>(null);
   const hasShownAddEntrance = useRef(false);
@@ -238,7 +239,7 @@ export function VideoWorkspace({
   );
 
   return (
-    <div className="workspace-content">
+    <div className={`workspace-content${isListView ? " is-list-view" : ""}`}>
       <WorkspaceTabs
         activeTab={activeTab}
         processingCount={processingJobs.length}
@@ -289,7 +290,7 @@ export function VideoWorkspace({
       />
 
       <div
-        className="workspace-tab-content"
+        className={`workspace-tab-content${isListView ? " is-list-view" : ""}`}
         id="workspace-panel"
         role="tabpanel"
         aria-labelledby={`workspace-tab-${activeTab}`}

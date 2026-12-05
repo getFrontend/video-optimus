@@ -168,7 +168,9 @@
 .drop-actions .button-secondary:disabled { border-color: var(--color-rule); background: var(--color-paper-2); color: var(--color-ink-2); }
 .workbench { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: var(--space-2xl); flex: 1; min-height: 0; margin-top: 0; }
 .workspace-content { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.workspace-content.is-list-view { min-height: max-content; }
 .workspace-tab-content { display: flex; flex: 1; flex-direction: column; min-height: 0; margin-top: var(--space-lg); scroll-margin-top: var(--space-sm); }
+.workspace-tab-content.is-list-view { min-height: max-content; }
 .add-panel { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
 .queue-panel,
 .settings-panel,
